@@ -317,6 +317,9 @@ def preprocess_usages(df: pd.DataFrame, steps: list[str] | str | None = None) ->
 
 def change_report(before: pd.DataFrame, after: pd.DataFrame) -> dict:
     """Cuántos usos cambió el preprocesado (para imprimir y documentar)."""
+    if "target" not in before:
+        before = before.assign(target=[t[int(s):int(e)] for t, s, e in
+                                       zip(before["text"], before["start"], before["end"])])
     return {
         "usos": len(after),
         "texto_cambiado": int((before["text"].values != after["text"].values).sum()),

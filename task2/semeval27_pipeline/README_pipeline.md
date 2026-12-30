@@ -4,7 +4,9 @@
 pyproject.toml        hace instalable el paquete semeval27 (pip install -e .)
 semeval27/            código reutilizable (se importa desde scripts y notebooks)
   data.py             carga los datos oficiales (usages, definitions, subtask1/2) en un DataFrame
-  preprocess.py       pipeline de entrada: fix_span, dehyphen, join_hyph, detok, ws
+  preprocess.py       pipeline de entrada: núcleo común + reglas por idioma (LANG_CONFIG)
+                      + módulos históricos (ru_prereform). Presets: none | core | hist | all
+  sources.py          fuentes externas (AXOLOTL FI/RU, WiC-TSV EN/DE) → pares (definición, uso, etiqueta)
   pairs.py            usos → pares "definición<TAB>uso" (formato TartuNLP)
   metrics.py          F1 por palabra, F1 global, barrido de umbral, baseline "siempre 1"
 scripts/
@@ -12,6 +14,8 @@ scripts/
   convert_data.py     paso 1: datos → <LANG>.pairs.tsv (+ .jsonl para entrenar)
   predict_tartunlp.py paso 2: añade la columna prob con el adaptador de TartuNLP
   evaluate_subtask2.py paso 3: métricas → results/
+  build_train.py      datos de entrenamiento de M1: fuentes → equilibrar → preprocesar → train/val.jsonl
+  compare_detok.py    compara nuestro detok con Moses (sacremoses)
   make_submission.py  paso 4: prob → <LANG>/subtask2.jsonl + .zip para Codabench
 notebooks/
   00_colab_template.ipynb          plantilla para cada experimento nuevo en Colab
